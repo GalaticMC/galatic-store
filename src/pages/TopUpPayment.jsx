@@ -62,7 +62,7 @@ export default function TopUpPayment() {
     }
   };
 
-  if (loading) return <div className="min-h-screen bg-galatic-navy text-white flex items-center justify-center">Loading...</div>;
+  if (loading) return <div className="min-h-screen bg-galatic-navy text-galatic-text flex items-center justify-center">Loading...</div>;
   if (!request) return null;
 
   const isBkash = request.method === 'bkash';
@@ -71,11 +71,11 @@ export default function TopUpPayment() {
   const methodColor = isBkash ? 'text-pink-500' : 'text-orange-500';
 
   return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <Sidebar />
       <div className="ml-64 flex-1 p-8 flex justify-center items-start">
         <div className="w-full max-w-xl mt-8">
-          <button onClick={() => navigate('/account')} className="flex items-center gap-2 text-galatic-sky hover:text-white mb-6 transition-colors"> {/* FIXED */}
+          <button onClick={() => navigate('/account')} className="flex items-center gap-2 text-galatic-sky hover:text-galatic-text mb-6 transition-colors"> {/* FIXED */}
             <ArrowLeft className="w-5 h-5" /> Cancel and go back
           </button>
 
@@ -93,7 +93,7 @@ export default function TopUpPayment() {
                 </div>
                 
                 <div className="flex items-center justify-center gap-4 mb-4">
-                  <h2 className="text-4xl font-bold text-white tracking-widest">01601808761</h2>
+                  <h2 className="text-4xl font-bold text-galatic-text tracking-widest">01601808761</h2>
                   <button onClick={copyNumber} className="p-2 bg-galatic-slate/50 rounded-lg hover:bg-galatic-slate transition-colors" title="Copy Number">
                     <Copy className="w-5 h-5" />
                   </button>
@@ -102,19 +102,19 @@ export default function TopUpPayment() {
               </div>
 
               <form onSubmit={handleVerify} className="space-y-4 pt-4 border-t border-galatic-slate/30">
-                <h3 className="text-lg font-bold text-white">Submit Verification</h3>
+                <h3 className="text-lg font-bold text-galatic-text">Submit Verification</h3>
                 
                 <div>
                   <label className="block text-sm mb-1 text-galatic-sky">Your Sender Number</label>
-                  <input required type="text" value={senderNumber} onChange={(e) => setSenderNumber(e.target.value)} placeholder="e.g. 017XXXXXXXX" className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" />
+                  <input required type="text" value={senderNumber} onChange={(e) => setSenderNumber(e.target.value)} placeholder="e.g. 017XXXXXXXX" className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" />
                 </div>
 
                 <div>
                   <label className="block text-sm mb-1 text-galatic-sky">Transaction ID (TrxID)</label>
-                  <input required type="text" value={trxId} onChange={(e) => setTrxId(e.target.value)} placeholder="e.g. 9A7B6C5D4E" className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" />
+                  <input required type="text" value={trxId} onChange={(e) => setTrxId(e.target.value)} placeholder="e.g. 9A7B6C5D4E" className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" />
                 </div>
 
-                <button type="submit" disabled={processing} className="w-full bg-galatic-cream text-galatic-navy font-bold py-4 rounded-xl hover:bg-white transition-all flex justify-center items-center gap-2 mt-4">
+                <button type="submit" disabled={processing} className="w-full bg-galatic-primary text-galatic-primary-contrast font-bold py-4 rounded-xl hover:bg-galatic-primary-hover transition-all flex justify-center items-center gap-2 mt-4">
                   <CheckCircle2 className="w-5 h-5" /> {processing ? 'Submitting...' : 'Verify Payment'}
                 </button>
               </form>

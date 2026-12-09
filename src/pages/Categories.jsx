@@ -50,7 +50,7 @@ export default function Categories() {
                 <div className="p-4 bg-galatic-navy/50 rounded-full group-hover:bg-galatic-slate transition-colors">
                   <Gamepad2 className="w-8 h-8 text-galatic-cream" />
                 </div>
-                <h3 className="text-white font-bold text-xl">{cat}</h3>
+                <h3 className="text-galatic-text font-bold text-xl">{cat}</h3>
                 <p className="text-galatic-sky/70 text-sm">Explore Games</p>
               </button>
             ))}

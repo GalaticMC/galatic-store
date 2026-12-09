@@ -4,7 +4,8 @@ import { Home, Store, Gamepad2, LogOut, ShoppingCart, Package, User } from 'luci
 import { auth, db } from '../firebase';
 import { signOut, onAuthStateChanged } from 'firebase/auth';
 import { collection, onSnapshot } from 'firebase/firestore';
-import logo from '../assets/logo.png'; 
+import logo from '../assets/logo.png';
+import ThemeToggle from './ThemeToggle';
 
 export default function Sidebar() {
   const [cartCount, setCartCount] = useState(0);
@@ -43,13 +44,17 @@ export default function Sidebar() {
   ];
 
   return (
-    <div className="w-64 bg-[#084b57] border-r border-white/10 h-screen flex flex-col fixed left-0 top-0 z-50">
-      <div className="p-6 flex items-center gap-3">
-        <img src={logo} alt="Galatic Logo" className="w-12 h-12 object-contain rounded-full bg-white/10 p-1" />
+    <div className="w-64 bg-galatic-sidebar border-r border-galatic-border h-screen flex flex-col fixed left-0 top-0 z-50">
+      <div className="p-6 flex items-center gap-3 border-b border-galatic-border">
+        <img src={logo} alt="Galatic Logo" className="w-12 h-12 object-contain rounded-full bg-galatic-slate/20 p-1" />
         <div>
-          <h1 className="text-white font-bold text-xl leading-tight">GALATIC</h1>
-          <h2 className="text-galatic-sky text-xs tracking-widest uppercase font-bold">Store</h2>
+          <h1 className="text-galatic-text font-black text-xl leading-tight tracking-wider">GALATIC</h1>
+          <h2 className="flex items-center gap-1.5 text-galatic-sky text-[10px] tracking-[0.25em] uppercase font-bold">
+            <span className="h-1.5 w-1.5 rounded-full bg-green-400 shadow-[0_0_8px_#4ade80]" />
+            Online
+          </h2>
         </div>
+        <ThemeToggle className="ml-auto" />
       </div>
 
       <nav className="flex-1 px-4 mt-6 space-y-2 overflow-y-auto">
@@ -61,8 +66,8 @@ export default function Sidebar() {
             className={({ isActive }) =>
               `flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 ${
                 isActive 
-                  ? 'bg-galatic-slate text-white shadow-lg' 
-                  : 'text-galatic-sky hover:bg-white/10 hover:text-white'
+                  ? 'bg-galatic-slate text-galatic-text shadow-lg' 
+                  : 'text-galatic-sky hover:bg-galatic-slate/20 hover:text-galatic-text'
               }`
             }
           >
@@ -79,7 +84,7 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      <div className="p-4 border-t border-white/10">
+      <div className="p-4 border-t border-galatic-border">
         <button 
           onClick={handleLogout}
           className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-red-300 hover:bg-red-400/20 transition-colors font-bold"

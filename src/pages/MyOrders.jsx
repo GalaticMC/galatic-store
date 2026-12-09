@@ -52,7 +52,7 @@ export default function MyOrders() {
   };
 
   if (loading) return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <Sidebar />
       <div className="ml-64 flex-1 flex items-center justify-center">
         <div className="flex items-center gap-3 text-galatic-cream text-xl">
@@ -92,7 +92,7 @@ export default function MyOrders() {
                 >
                   <div className="flex justify-between items-start mb-4 border-b border-galatic-slate/30 pb-4">
                     <div>
-                      <p className="text-white font-bold text-lg">Order #{order.id.slice(-6).toUpperCase()}</p>
+                      <p className="text-galatic-text font-bold text-lg">Order #{order.id.slice(-6).toUpperCase()}</p>
                       <p className="text-sm text-galatic-sky/70 flex items-center gap-2 mt-1">
                         <Calendar className="w-4 h-4" /> {orderDate}
                       </p>
@@ -110,7 +110,7 @@ export default function MyOrders() {
                       <div key={idx} className="flex items-center gap-4 bg-galatic-navy/50 p-3 rounded-xl group-hover:bg-galatic-navy/70 transition-colors">
                         <img src={item.image} alt={item.title} className="w-12 h-12 rounded object-cover" />
                         <div className="flex-1">
-                          <p className="text-white font-bold text-sm">{item.title}</p>
+                          <p className="text-galatic-text font-bold text-sm">{item.title}</p>
                           <p className="text-galatic-sky/70 text-xs">{item.category}</p>
                         </div>
                         <span className="text-galatic-cream font-bold">৳{item.price}</span>

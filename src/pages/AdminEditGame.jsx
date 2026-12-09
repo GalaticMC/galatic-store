@@ -159,16 +159,16 @@ export default function AdminEditGame() {
     setLoading(false);
   };
 
-  if (loading) return <div className="min-h-screen bg-galatic-navy text-white flex items-center justify-center">Loading...</div>;
+  if (loading) return <div className="min-h-screen bg-galatic-navy text-galatic-text flex items-center justify-center">Loading...</div>;
 
   return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <AdminSidebar />
 
       <div className="ml-64 flex-1 p-8 flex justify-center items-start">
         <div className="w-full max-w-3xl bg-galatic-slate/20 p-8 rounded-2xl border border-galatic-slate/50 mt-8">
           
-          <button onClick={() => navigate('/')} className="flex items-center gap-2 text-galatic-sky hover:text-white mb-6 transition-colors">
+          <button onClick={() => navigate('/')} className="flex items-center gap-2 text-galatic-sky hover:text-galatic-text mb-6 transition-colors">
             <ArrowLeft className="w-5 h-5" /> Back to Dashboard
           </button>
 
@@ -181,11 +181,11 @@ export default function AdminEditGame() {
             <div className="flex gap-4">
               <div className="flex-1">
                 <label className="block text-sm mb-1 text-galatic-sky">Game Title</label>
-                <input required type="text" value={title} onChange={(e) => setTitle(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" />
+                <input required type="text" value={title} onChange={(e) => setTitle(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" />
               </div>
               <div className="w-1/3">
                 <label className="block text-sm mb-1 text-galatic-sky">Category</label>
-                <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky">
+                <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky">
                   {categories.map((cat, index) => (
                     <option key={index} value={cat}>{cat}</option>
                   ))}
@@ -196,11 +196,11 @@ export default function AdminEditGame() {
             <div className="flex gap-4">
               <div className="flex-1">
                 <label className="block text-sm mb-1 text-galatic-sky">Current Price</label>
-                <input required type="text" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" />
+                <input required type="text" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" />
               </div>
               <div className="flex-1">
                 <label className="block text-sm mb-1 text-galatic-sky">Old Price (Optional)</label>
-                <input type="text" value={oldPrice} onChange={(e) => setOldPrice(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" />
+                <input type="text" value={oldPrice} onChange={(e) => setOldPrice(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" />
               </div>
               <div className="flex-1">
                 <label className="block text-sm mb-1 text-galatic-sky">Discount (Auto)</label>
@@ -208,7 +208,7 @@ export default function AdminEditGame() {
               </div>
               <div className="w-1/4">
                 <label className="block text-sm mb-1 text-galatic-sky">Stock</label>
-                <input required type="number" min="0" value={stock} onChange={(e) => setStock(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" />
+                <input required type="number" min="0" value={stock} onChange={(e) => setStock(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" />
               </div>
             </div>
 
@@ -258,7 +258,7 @@ export default function AdminEditGame() {
 
                   <div>
                     <label className="block text-sm mb-1 text-galatic-sky">Watch Trailer Link (YouTube URL)</label>
-                    <input type="url" value={trailerLink} onChange={(e) => setTrailerLink(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" placeholder="https://youtube.com/watch?v=..." />
+                    <input type="url" value={trailerLink} onChange={(e) => setTrailerLink(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" placeholder="https://youtube.com/watch?v=..." />
                   </div>
                 </div>
               )}
@@ -278,8 +278,8 @@ export default function AdminEditGame() {
             </div>
 
             <div className="flex gap-4 pt-4">
-              <button type="button" onClick={() => navigate('/')} className="flex-1 bg-galatic-slate/40 text-white font-bold py-4 rounded-xl hover:bg-galatic-slate transition-all">Cancel</button>
-              <button disabled={loading || uploading} type="submit" className="flex-1 bg-galatic-cream text-galatic-navy font-bold py-4 rounded-xl hover:bg-white transition-all shadow-[0_0_15px_rgba(255,235,194,0.3)]">
+              <button type="button" onClick={() => navigate('/')} className="flex-1 bg-galatic-slate/40 text-galatic-text font-bold py-4 rounded-xl hover:bg-galatic-slate transition-all">Cancel</button>
+              <button disabled={loading || uploading} type="submit" className="flex-1 bg-galatic-primary text-galatic-primary-contrast font-bold py-4 rounded-xl hover:bg-galatic-primary-hover transition-all shadow-[0_0_15px_rgba(0,255,255,0.25)]">
                 {loading ? "Updating..." : "Save Changes"}
               </button>
             </div>

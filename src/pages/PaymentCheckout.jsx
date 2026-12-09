@@ -70,7 +70,7 @@ export default function PaymentCheckout() {
   };
 
   if (loading) return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <Sidebar />
       <div className="ml-64 flex-1 flex items-center justify-center">Loading payment portal...</div>
     </div>
@@ -79,7 +79,7 @@ export default function PaymentCheckout() {
   if (!order) return null;
 
   return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <Sidebar />
 
       <div className="ml-64 flex-1 p-8 flex justify-center items-start">
@@ -87,7 +87,7 @@ export default function PaymentCheckout() {
           
           <button 
             onClick={() => navigate(`/store/orders/${orderId}`)} 
-            className="flex items-center gap-2 text-galatic-sky hover:text-white mb-6 transition-colors"
+            className="flex items-center gap-2 text-galatic-sky hover:text-galatic-text mb-6 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" /> Cancel and go back
           </button>
@@ -118,7 +118,7 @@ export default function PaymentCheckout() {
                     <input type="radio" name="method" value="bkash" checked={selectedMethod === 'bkash'} onChange={() => setSelectedMethod('bkash')} className="hidden" />
                     <div className="w-10 h-10 rounded-lg bg-[#E2136E] flex items-center justify-center font-bold text-white text-xl">b</div>
                     <div>
-                      <p className="font-bold text-white">bKash</p>
+                      <p className="font-bold text-galatic-text">bKash</p>
                       <p className="text-xs text-galatic-sky/70">Mobile Banking</p>
                     </div>
                   </label>
@@ -128,7 +128,7 @@ export default function PaymentCheckout() {
                     <input type="radio" name="method" value="nagad" checked={selectedMethod === 'nagad'} onChange={() => setSelectedMethod('nagad')} className="hidden" />
                     <div className="w-10 h-10 rounded-lg bg-[#F7941D] flex items-center justify-center font-bold text-white text-xl">N</div>
                     <div>
-                      <p className="font-bold text-white">Nagad</p>
+                      <p className="font-bold text-galatic-text">Nagad</p>
                       <p className="text-xs text-galatic-sky/70">Mobile Banking</p>
                     </div>
                   </label>
@@ -139,11 +139,11 @@ export default function PaymentCheckout() {
               <div className="space-y-4 pt-4 border-t border-galatic-slate/50">
                 <div>
                   <label className="block text-sm mb-1 text-galatic-sky">Account Number</label>
-                  <input required type="text" placeholder="e.g. 017XXXXXXXX" className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" />
+                  <input required type="text" placeholder="e.g. 017XXXXXXXX" className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" />
                 </div>
                 <div>
                   <label className="block text-sm mb-1 text-galatic-sky">PIN</label>
-                  <input required type="password" placeholder="••••" maxLength={4} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" />
+                  <input required type="password" placeholder="••••" maxLength={4} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" />
                 </div>
               </div>
 

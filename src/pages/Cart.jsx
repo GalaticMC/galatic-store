@@ -97,7 +97,7 @@ export default function Cart() {
   const total = cartItems.reduce((acc, item) => acc + parseFloat(item.price.replace(/[^0-9.]/g, '')), 0);
 
   if (loading) return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <Sidebar />
       <div className="ml-64 flex-1 flex items-center justify-center">
         <div className="flex items-center gap-3 text-galatic-cream text-xl">
@@ -112,7 +112,7 @@ export default function Cart() {
       <Sidebar />
       
       <main className="ml-64 flex-1 p-8">
-        <h1 className="text-3xl font-bold text-white mb-8 flex items-center gap-3">
+        <h1 className="text-3xl font-bold text-galatic-text mb-8 flex items-center gap-3">
           <ShoppingBag className="w-8 h-8 text-galatic-cream" /> Your Cart
         </h1>
 
@@ -128,7 +128,7 @@ export default function Cart() {
                 <div key={item.id} className="bg-galatic-slate/10 border border-galatic-slate/30 rounded-2xl p-4 flex gap-4 items-center">
                   <img src={item.image} alt={item.title} className="w-24 h-24 object-cover rounded-xl" />
                   <div className="flex-1">
-                    <h3 className="text-white font-bold text-lg">{item.title}</h3>
+                    <h3 className="text-galatic-text font-bold text-lg">{item.title}</h3>
                     <p className="text-galatic-sky/70 text-sm">{item.category}</p>
                     <p className="text-galatic-cream font-bold mt-2">৳{item.price}</p>
                   </div>
@@ -140,22 +140,22 @@ export default function Cart() {
             </div>
 
             <div className="w-full lg:w-96 bg-galatic-slate/20 border border-galatic-slate/50 rounded-2xl p-6 h-fit">
-              <h2 className="text-xl font-bold text-white mb-4 border-b border-galatic-slate/50 pb-4">Order Summary</h2>
+              <h2 className="text-xl font-bold text-galatic-text mb-4 border-b border-galatic-slate/50 pb-4">Order Summary</h2>
               <div className="space-y-3 mb-6">
                 {cartItems.map((item, idx) => (
                   <div key={idx} className="flex justify-between text-sm">
                     <span className="text-galatic-sky/70 truncate pr-4">{item.title}</span>
-                    <span className="text-white font-bold">৳{item.price}</span>
+                    <span className="text-galatic-text font-bold">৳{item.price}</span>
                   </div>
                 ))}
               </div>
               <div className="flex justify-between items-center border-t border-galatic-slate/50 pt-4 mb-6">
-                <span className="text-lg font-bold text-white">Total</span>
+                <span className="text-lg font-bold text-galatic-text">Total</span>
                 <span className="text-2xl font-bold text-green-400">৳{total.toFixed(2)}</span>
               </div>
               <button 
                 onClick={handleCheckout}
-                className="w-full bg-galatic-cream text-galatic-navy font-bold py-4 rounded-xl hover:bg-white transition-all shadow-[0_0_15px_rgba(255,235,194,0.3)]"
+                className="w-full bg-galatic-primary text-galatic-primary-contrast font-bold py-4 rounded-xl hover:bg-galatic-primary-hover transition-all shadow-[0_0_15px_rgba(0,255,255,0.25)]"
               >
                 Checkout Now
               </button>

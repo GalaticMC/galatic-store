@@ -1,30 +1,273 @@
 @import "tailwindcss";
 
-@theme {
-  /* DEEP CYAN */
-  --color-galatic-navy: #0b5c6b; 
-  --color-galatic-slate: #416f9f;
-  --color-galatic-sky: #b3defc;
-  --color-galatic-cream: #ffebc2;
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme (default) */
+:root {
+  --bg: #eef3f8;
+  --surface: #ffffff;
+  --surface-strong: #67e8f9;
+  --muted: #33566b;
+  --text: #06141c;
+  --accent: #0b6b86;
+  --sidebar: #ffffff;
+  --border: #d3e3ec;
+  --primary: #00ffff;
+  --primary-contrast: #002626;
+  --primary-hover: #00d9d9;
+  --glow: rgba(0, 255, 255, 0.28);
+  color-scheme: light;
+}
+
+/* Dark theme: near-black gaming look */
+.dark {
+  --bg: #05070d;
+  --surface: #0a101b;
+  --surface-strong: #16233a;
+  --muted: #93a8c6;
+  --text: #eef7ff;
+  --accent: #00ffff;
+  --sidebar: #070a12;
+  --border: rgba(0, 255, 255, 0.14);
+  --primary: #00ffff;
+  --primary-contrast: #001014;
+  --primary-hover: #6bffff;
+  --glow: rgba(0, 255, 255, 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-galatic-navy: var(--bg);
+  --color-galatic-slate: var(--surface-strong);
+  --color-galatic-sky: var(--muted);
+  --color-galatic-cream: var(--accent);
+  --color-galatic-text: var(--text);
+  --color-galatic-sidebar: var(--sidebar);
+  --color-galatic-border: var(--border);
+  --color-galatic-primary: var(--primary);
+  --color-galatic-primary-contrast: var(--primary-contrast);
+  --color-galatic-primary-hover: var(--primary-hover);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--color-galatic-navy);
-  color: #b3defc;
+  background-color: var(--bg);
+  color: var(--text);
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Neon haze behind the dark UI */
+.dark body {
+  background-image:
+    radial-gradient(55% 50% at 10% -8%, rgba(0, 255, 255, 0.10), transparent 62%),
+    radial-gradient(45% 45% at 96% 0%, rgba(124, 58, 237, 0.16), transparent 62%),
+    radial-gradient(60% 55% at 55% 115%, rgba(0, 255, 255, 0.06), transparent 65%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-contrast);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Keep status colors readable on the light background */
+html:not(.dark) .text-green-400 { color: #15803d; }
+html:not(.dark) .text-red-400 { color: #b91c1c; }
+html:not(.dark) .text-yellow-400 { color: #a16207; }
+html:not(.dark) .text-orange-400 { color: #c2410c; }
+html:not(.dark) .text-gray-400 { color: #4b5563; }
+
+/* 3D scenes */
+canvas {
+  display: block;
+  touch-action: pan-y;
+}
+
+/* Cards that lift and tilt in 3D on hover */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+.card-3d:hover {
+  transform: perspective(1100px) rotateX(4deg) rotateY(-6deg) translateY(-8px) scale(1.02);
+  box-shadow: 0 26px 50px -22px rgba(2, 20, 30, 0.55);
+  border-color: rgba(0, 255, 255, 0.45);
+}
+.card-3d:hover img {
+  transform: translateZ(28px) scale(1.08);
+}
+.dark .card-3d {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.dark .card-3d:hover {
+  box-shadow: 0 0 0 1px rgba(0, 255, 255, 0.35), 0 26px 55px -20px rgba(0, 255, 255, 0.28);
+}
+
+/* Gaming HUD details */
+.hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--muted);
+  border-radius: 9999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.hud-frame {
+  position: relative;
+}
+.hud-frame::before,
+.hud-frame::after {
+  content: '';
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--primary);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 20;
+}
+.hud-frame::before {
+  top: 14px;
+  left: 14px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.hud-frame::after {
+  bottom: 14px;
+  right: 14px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.dark .text-galatic-cream {
+  text-shadow: 0 0 26px rgba(0, 255, 255, 0.35);
+}
+
+.dark main h1,
+.dark main h2 {
+  letter-spacing: 0.01em;
+}
+
+/* Neon glow on primary actions */
+.dark .bg-galatic-primary {
+  box-shadow: 0 0 20px var(--glow);
+}
+.dark .bg-galatic-primary:hover {
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.55);
+}
+
+/* Gaming button lettering */
+.bg-galatic-primary {
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Neon line on top of game cards */
+.card-3d::before {
+  content: '';
+  position: absolute;
+  inset-inline: 18%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.85), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 11;
+}
+.card-3d:hover::before {
+  opacity: 1;
+}
+
+/* Active sidebar item gets a neon rail */
+nav a[aria-current='page'] {
+  position: relative;
+}
+nav a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--primary);
+  box-shadow: 0 0 12px var(--primary);
+}
+
+/* Steve walking along the bottom of every page */
+@keyframes steve-roam {
+  0%,
+  4% {
+    transform: translateX(0);
+  }
+  48% {
+    transform: translateX(var(--roam-distance, 0px));
+  }
+  52% {
+    transform: translateX(var(--roam-distance, 0px));
+  }
+  96%,
+  100% {
+    transform: translateX(0);
+  }
+}
+.steve-roam {
+  animation: steve-roam 44s ease-in-out infinite;
+  left: 0;
+  --roam-distance: calc(100vw - 352px);
+}
+
+@media (min-width: 768px) {
+  .steve-roam {
+    left: 16rem;
+    --roam-distance: calc(100vw - 16rem - 352px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-3d:hover {
+    transform: none;
+  }
+  .steve-roam {
+    animation: none;
+  }
 }
 
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #021a2b; 
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #416f9f; 
+  background: var(--surface-strong);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b3defc; 
+  background: var(--primary);
 }

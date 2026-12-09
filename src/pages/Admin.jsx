@@ -62,15 +62,15 @@ export default function Admin() {
   const handleDelete = async (id) => {
     toast((t) => (
       <div className="flex flex-col gap-3">
-        <span className="font-bold text-white">Delete this game?</span>
+        <span className="font-bold text-galatic-text">Delete this game?</span>
         <div className="flex gap-2 justify-end">
-          <button onClick={() => toast.dismiss(t.id)} className="bg-galatic-slate px-3 py-1 rounded text-white text-sm">Cancel</button>
+          <button onClick={() => toast.dismiss(t.id)} className="bg-galatic-slate px-3 py-1 rounded text-galatic-text text-sm">Cancel</button>
           <button onClick={async () => {
             toast.dismiss(t.id);
             await deleteDoc(doc(db, "games", id));
             toast.success("Game deleted.");
             fetchData();
-          }} className="bg-red-500 px-3 py-1 rounded text-white text-sm font-bold">Delete</button>
+          }} className="bg-red-500 px-3 py-1 rounded text-galatic-text text-sm font-bold">Delete</button>
         </div>
       </div>
     ), { duration: 5000 });
@@ -86,10 +86,10 @@ export default function Admin() {
     return total.toLocaleString();
   };
 
-  if (checkingAuth) return <div className="min-h-screen bg-galatic-navy text-white flex items-center justify-center">Verifying Access...</div>;
+  if (checkingAuth) return <div className="min-h-screen bg-galatic-navy text-galatic-text flex items-center justify-center">Verifying Access...</div>;
 
   return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       
       <AdminSidebar />
 
@@ -99,11 +99,11 @@ export default function Admin() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div className="bg-galatic-slate/20 p-6 rounded-2xl border border-galatic-slate/50">
             <p className="text-galatic-sky/70 text-sm mb-1">Total Games</p>
-            <h3 className="text-3xl font-bold text-white">{games.length}</h3>
+            <h3 className="text-3xl font-bold text-galatic-text">{games.length}</h3>
           </div>
           <div className="bg-galatic-slate/20 p-6 rounded-2xl border border-galatic-slate/50">
              <p className="text-galatic-sky/70 text-sm mb-1">Total Customers</p>
-             <h3 className="text-3xl font-bold text-white">{customersCount}</h3>
+             <h3 className="text-3xl font-bold text-galatic-text">{customersCount}</h3>
           </div>
           <div className="bg-galatic-slate/20 p-6 rounded-2xl border border-galatic-slate/50">
              <p className="text-galatic-sky/70 text-sm mb-1">Inventory Value</p>
@@ -113,7 +113,7 @@ export default function Admin() {
 
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-2xl font-bold">Manage Products</h3>
-          <Link to="/add-game" className="bg-galatic-cream text-galatic-navy px-4 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-white transition-all"><PlusCircle className="w-4 h-4" /> Add New</Link>
+          <Link to="/add-game" className="bg-galatic-primary text-galatic-primary-contrast px-4 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-galatic-primary-hover transition-all"><PlusCircle className="w-4 h-4" /> Add New</Link>
         </div>
 
         <div className="bg-galatic-slate/20 rounded-2xl border border-galatic-slate/50 overflow-hidden">
@@ -136,7 +136,7 @@ export default function Admin() {
                   <tr key={game.id} className="border-b border-galatic-slate/20 hover:bg-galatic-slate/10 transition-colors">
                     <td className="p-4 flex items-center gap-3">
                       <img src={game.image} alt={game.title} className="w-12 h-12 rounded object-cover border border-galatic-slate/50" />
-                      <span className="font-bold text-white">{game.title}</span>
+                      <span className="font-bold text-galatic-text">{game.title}</span>
                     </td>
                     <td className="p-4 text-galatic-sky/70">{game.category}</td>
                     <td className="p-4 text-galatic-cream font-bold">৳{game.price}</td>

@@ -83,7 +83,7 @@ export default function MyAccount() {
   };
 
   if (loading) return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <Sidebar />
       <div className="ml-64 flex-1 flex items-center justify-center">
         <div className="flex items-center gap-3 text-galatic-cream text-xl">
@@ -117,7 +117,7 @@ export default function MyAccount() {
             </div>
             <button 
               onClick={() => navigate('/topup')} // FIXED
-              className="bg-galatic-cream text-galatic-navy px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-white transition-all shadow-[0_0_15px_rgba(255,235,194,0.3)]"
+              className="bg-galatic-primary text-galatic-primary-contrast px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-galatic-primary-hover transition-all shadow-[0_0_15px_rgba(0,255,255,0.25)]"
             >
               <PlusCircle className="w-5 h-5" /> Top Up
             </button>
@@ -127,11 +127,11 @@ export default function MyAccount() {
             
             <div className="bg-galatic-slate/20 border border-galatic-slate/50 rounded-2xl p-8">
               <div className="flex items-center gap-6 mb-8 border-b border-galatic-slate/30 pb-8">
-                <div className="w-20 h-20 bg-galatic-cream rounded-full flex items-center justify-center text-galatic-navy text-3xl font-bold">
+                <div className="w-20 h-20 bg-galatic-primary rounded-full flex items-center justify-center text-galatic-primary-contrast text-3xl font-bold">
                   {userData.name ? userData.name.charAt(0).toUpperCase() : 'U'}
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-white">{userData.name || 'Valued Customer'}</h2>
+                  <h2 className="text-2xl font-bold text-galatic-text">{userData.name || 'Valued Customer'}</h2>
                   <span className="inline-block mt-2 px-3 py-1 bg-galatic-slate/50 text-galatic-sky rounded text-xs font-bold uppercase tracking-wider">
                     {userData.role || 'Customer'}
                   </span>
@@ -145,7 +145,7 @@ export default function MyAccount() {
                   </div>
                   <div>
                     <p className="text-sm text-galatic-sky/70">Email Address</p>
-                    <p className="font-bold text-white text-sm truncate">{userData.authEmail || userData.email}</p>
+                    <p className="font-bold text-galatic-text text-sm truncate">{userData.authEmail || userData.email}</p>
                   </div>
                 </div>
 
@@ -155,7 +155,7 @@ export default function MyAccount() {
                   </div>
                   <div>
                     <p className="text-sm text-galatic-sky/70">Account ID</p>
-                    <p className="font-bold text-white font-mono text-xs truncate">{userData.uid}</p>
+                    <p className="font-bold text-galatic-text font-mono text-xs truncate">{userData.uid}</p>
                   </div>
                 </div>
 
@@ -165,7 +165,7 @@ export default function MyAccount() {
                   </div>
                   <div>
                     <p className="text-sm text-galatic-sky/70">Member Since</p>
-                    <p className="font-bold text-white">{userData.joinedDate || 'N/A'}</p>
+                    <p className="font-bold text-galatic-text">{userData.joinedDate || 'N/A'}</p>
                   </div>
                 </div>
               </div>
@@ -181,7 +181,7 @@ export default function MyAccount() {
             </div>
 
             <div className="bg-galatic-slate/20 border border-galatic-slate/50 rounded-2xl p-8 h-fit">
-              <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2 border-b border-galatic-slate/30 pb-4">
+              <h2 className="text-xl font-bold text-galatic-text mb-6 flex items-center gap-2 border-b border-galatic-slate/30 pb-4">
                 <History className="w-5 h-5 text-galatic-cream" /> Top-Up History
               </h2>
 
@@ -199,7 +199,7 @@ export default function MyAccount() {
                     return (
                       <div key={topup.id} className="bg-galatic-navy/50 border border-galatic-slate/30 p-4 rounded-xl flex justify-between items-center">
                         <div>
-                          <p className="font-bold text-white text-lg">৳{topup.amount}</p>
+                          <p className="font-bold text-galatic-text text-lg">৳{topup.amount}</p>
                           <p className="text-xs text-galatic-sky/70 mt-1">{topup.method.toUpperCase()} • {date}</p>
                         </div>
                         <div>

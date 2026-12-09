@@ -37,10 +37,10 @@ export default function AdminCustomers() {
   const handleDelete = (id) => {
     toast((t) => (
       <div className="flex flex-col gap-3">
-        <span className="font-bold text-white">Delete this customer?</span>
+        <span className="font-bold text-galatic-text">Delete this customer?</span>
         <p className="text-sm text-galatic-sky">This action cannot be undone.</p>
         <div className="flex gap-2 justify-end">
-          <button onClick={() => toast.dismiss(t.id)} className="bg-galatic-slate px-3 py-1 rounded text-white text-sm">Cancel</button>
+          <button onClick={() => toast.dismiss(t.id)} className="bg-galatic-slate px-3 py-1 rounded text-galatic-text text-sm">Cancel</button>
           <button onClick={async () => {
             toast.dismiss(t.id);
             try {
@@ -50,14 +50,14 @@ export default function AdminCustomers() {
             } catch (error) {
               toast.error("Error deleting customer.");
             }
-          }} className="bg-red-500 px-3 py-1 rounded text-white text-sm font-bold">Delete</button>
+          }} className="bg-red-500 px-3 py-1 rounded text-galatic-text text-sm font-bold">Delete</button>
         </div>
       </div>
     ), { duration: 5000 });
   };
 
   return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <AdminSidebar />
       <div className="ml-64 flex-1 p-8">
         <div className="flex items-center gap-3 mb-8">
@@ -85,7 +85,7 @@ export default function AdminCustomers() {
                 {customers.map((customer) => (
                   <tr key={customer.id} className="border-b border-galatic-slate/20 hover:bg-galatic-slate/10 transition-colors">
                     <td className="p-4">
-                      <p className="font-bold text-white">{customer.name || 'Unknown'}</p>
+                      <p className="font-bold text-galatic-text">{customer.name || 'Unknown'}</p>
                       <p className="text-sm text-galatic-sky/70">{customer.email}</p>
                     </td>
                     <td className="p-4 text-galatic-sky/70">{customer.joinedDate || 'N/A'}</td>

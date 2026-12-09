@@ -92,7 +92,7 @@ export default function AdminTopUps() {
   };
 
   return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <AdminSidebar />
       
       <div className="ml-64 flex-1 p-8">
@@ -111,8 +111,8 @@ export default function AdminTopUps() {
               <div key={req.id} className="bg-galatic-slate/20 border border-galatic-slate/50 rounded-2xl p-6">
                 <div className="flex justify-between items-start mb-4 border-b border-galatic-slate/30 pb-4">
                   <div>
-                    <p className="text-sm text-galatic-sky/70">User: <span className="text-white font-bold">{req.userEmail}</span></p>
-                    <p className="text-xs text-galatic-sky/50 mt-1">Method: <span className="text-white uppercase">{req.method}</span> | Sender: <span className="text-white">{req.senderNumber}</span></p>
+                    <p className="text-sm text-galatic-sky/70">User: <span className="text-galatic-text font-bold">{req.userEmail}</span></p>
+                    <p className="text-xs text-galatic-sky/50 mt-1">Method: <span className="text-galatic-text uppercase">{req.method}</span> | Sender: <span className="text-galatic-text">{req.senderNumber}</span></p>
                   </div>
                   <div className="text-right">
                     <p className="text-2xl font-bold text-green-400">৳{req.amount}</p>
@@ -129,7 +129,7 @@ export default function AdminTopUps() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
                   <div>
                     <p className="text-sm text-galatic-sky/70 mb-1">User Submitted TrxID:</p>
-                    <p className="font-mono text-lg text-white font-bold bg-galatic-navy/50 p-2 rounded border border-galatic-slate/30">{req.trxId || 'Not provided yet'}</p>
+                    <p className="font-mono text-lg text-galatic-text font-bold bg-galatic-navy/50 p-2 rounded border border-galatic-slate/30">{req.trxId || 'Not provided yet'}</p>
                   </div>
 
                   {req.status === 'Verifying' && (
@@ -142,7 +142,7 @@ export default function AdminTopUps() {
                           placeholder="Type TrxID here to match..." 
                           value={adminTrxInputs[req.id] || ''}
                           onChange={(e) => handleInputChange(req.id, e.target.value)}
-                          className="w-full bg-galatic-navy border border-galatic-slate rounded-lg py-2 pl-10 pr-3 text-white focus:outline-none focus:border-galatic-sky"
+                          className="w-full bg-galatic-navy border border-galatic-slate rounded-lg py-2 pl-10 pr-3 text-galatic-text focus:outline-none focus:border-galatic-sky"
                         />
                       </div>
                     </div>

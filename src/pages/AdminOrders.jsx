@@ -29,9 +29,9 @@ export default function AdminOrders() {
     e.stopPropagation();
     toast((t) => (
       <div className="flex flex-col gap-3">
-        <span className="font-bold text-white">Delete this order permanently?</span>
+        <span className="font-bold text-galatic-text">Delete this order permanently?</span>
         <div className="flex gap-2 justify-end">
-          <button onClick={() => toast.dismiss(t.id)} className="bg-galatic-slate px-3 py-1 rounded text-white text-sm">Cancel</button>
+          <button onClick={() => toast.dismiss(t.id)} className="bg-galatic-slate px-3 py-1 rounded text-galatic-text text-sm">Cancel</button>
           <button onClick={async () => {
             toast.dismiss(t.id);
             try {
@@ -40,7 +40,7 @@ export default function AdminOrders() {
             } catch (error) {
               toast.error("Failed to delete order.");
             }
-          }} className="bg-red-500 px-3 py-1 rounded text-white text-sm font-bold">Delete</button>
+          }} className="bg-red-500 px-3 py-1 rounded text-galatic-text text-sm font-bold">Delete</button>
         </div>
       </div>
     ), { duration: 5000 });
@@ -72,7 +72,7 @@ export default function AdminOrders() {
   const statuses = ['All', 'Paid', 'Unpaid', 'Completed', 'Cancelled'];
 
   return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <AdminSidebar />
       <div className="ml-64 flex-1 p-8">
         <div className="flex items-center gap-3 mb-8">
@@ -88,14 +88,14 @@ export default function AdminOrders() {
               placeholder="Search by Order ID, Email, or User ID..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-galatic-slate/20 border border-galatic-slate/50 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-galatic-sky transition-colors"
+              className="w-full bg-galatic-slate/20 border border-galatic-slate/50 rounded-xl py-3 pl-12 pr-4 text-galatic-text focus:outline-none focus:border-galatic-sky transition-colors"
             />
           </div>
           
           <div className="relative w-full md:w-64">
             <button 
               onClick={() => setIsFilterOpen(!isFilterOpen)}
-              className="w-full bg-galatic-slate/20 border border-galatic-slate/50 rounded-xl py-3 pl-12 pr-4 text-left text-white focus:outline-none focus:border-galatic-sky flex items-center justify-between"
+              className="w-full bg-galatic-slate/20 border border-galatic-slate/50 rounded-xl py-3 pl-12 pr-4 text-left text-galatic-text focus:outline-none focus:border-galatic-sky flex items-center justify-between"
             >
               <Filter className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-galatic-sky/50" />
               <span>{statusFilter === 'All' ? 'All Statuses' : statusFilter}</span>
@@ -103,7 +103,7 @@ export default function AdminOrders() {
             </button>
 
             {isFilterOpen && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-[#021a2b] border border-galatic-slate/50 rounded-xl shadow-2xl z-50 overflow-hidden">
+              <div className="absolute top-full left-0 right-0 mt-2 bg-galatic-sidebar border border-galatic-slate/50 rounded-xl shadow-2xl z-50 overflow-hidden">
                 {statuses.map(status => (
                   <button
                     key={status}
@@ -137,7 +137,7 @@ export default function AdminOrders() {
               >
                 <div className="flex justify-between items-start mb-4 border-b border-galatic-slate/30 pb-4">
                   <div>
-                    <p className="text-sm text-galatic-sky/70">Customer: <span className="text-white font-bold">{order.userEmail}</span></p>
+                    <p className="text-sm text-galatic-sky/70">Customer: <span className="text-galatic-text font-bold">{order.userEmail}</span></p>
                     <p className="text-xs text-galatic-sky/50 mt-1">Order ID: {order.id}</p>
                   </div>
                   <div className="text-right flex flex-col items-end pr-12">
@@ -152,7 +152,7 @@ export default function AdminOrders() {
                   {order.items.map((item, idx) => (
                     <div key={idx} className="flex justify-between text-sm text-galatic-sky">
                       <span>{item.title}</span>
-                      <span className="font-bold text-white">৳{item.price}</span>
+                      <span className="font-bold text-galatic-text">৳{item.price}</span>
                     </div>
                   ))}
                 </div>

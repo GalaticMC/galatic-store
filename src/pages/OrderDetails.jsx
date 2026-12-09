@@ -75,7 +75,7 @@ export default function OrderDetails() {
   };
 
   if (loading) return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <Sidebar />
       <div className="ml-64 flex-1 flex items-center justify-center">Loading order details...</div>
     </div>
@@ -86,13 +86,13 @@ export default function OrderDetails() {
   const orderDate = order.createdAt?.toDate ? order.createdAt.toDate().toLocaleString() : 'N/A';
 
   return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <Sidebar />
 
       <div className="ml-64 flex-1 p-8">
         <button 
           onClick={() => navigate('/orders')} // FIXED
-          className="flex items-center gap-2 text-galatic-sky hover:text-white mb-6 transition-colors"
+          className="flex items-center gap-2 text-galatic-sky hover:text-galatic-text mb-6 transition-colors"
         >
           <ArrowLeft className="w-5 h-5" /> Back to My Orders
         </button>
@@ -124,7 +124,7 @@ export default function OrderDetails() {
                 <button 
                   onClick={handleOrderAgain}
                   disabled={processing}
-                  className="bg-galatic-cream text-galatic-navy px-6 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-white transition-colors shadow-lg"
+                  className="bg-galatic-primary text-galatic-primary-contrast px-6 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-galatic-primary-hover transition-colors shadow-lg"
                 >
                   <RefreshCw className="w-5 h-5" /> {processing ? 'Adding...' : 'Order Again'}
                 </button>
@@ -140,7 +140,7 @@ export default function OrderDetails() {
               <div>
                 <h3 className="text-lg font-bold text-green-400 mb-1">Payment Successful!</h3>
                 <p className="text-galatic-sky/90 text-sm leading-relaxed">
-                  Your account credentials and game keys will be sent to your email address (<span className="font-bold text-white">{auth.currentUser?.email}</span>) within the next <span className="font-bold text-white">1 hour</span>. 
+                  Your account credentials and game keys will be sent to your email address (<span className="font-bold text-galatic-text">{auth.currentUser?.email}</span>) within the next <span className="font-bold text-galatic-text">1 hour</span>. 
                 </p>
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function OrderDetails() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div className="bg-galatic-navy/50 p-4 rounded-xl border border-galatic-slate/30">
               <p className="text-galatic-sky/70 text-sm mb-1 flex items-center gap-2"><Calendar className="w-4 h-4"/> Date Placed</p>
-              <p className="font-bold text-white">{orderDate}</p>
+              <p className="font-bold text-galatic-text">{orderDate}</p>
             </div>
             <div className="bg-galatic-navy/50 p-4 rounded-xl border border-galatic-slate/30">
               <p className="text-galatic-sky/70 text-sm mb-1 flex items-center gap-2"><DollarSign className="w-4 h-4"/> Total Amount</p>
@@ -157,7 +157,7 @@ export default function OrderDetails() {
             </div>
           </div>
 
-          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <h2 className="text-xl font-bold text-galatic-text mb-4 flex items-center gap-2">
             <Package className="w-5 h-5" /> Items Ordered
           </h2>
           <div className="space-y-3">
@@ -165,7 +165,7 @@ export default function OrderDetails() {
               <div key={idx} className="flex items-center gap-4 bg-galatic-navy/50 p-4 rounded-xl border border-galatic-slate/30">
                 <img src={item.image} alt={item.title} className="w-16 h-16 rounded object-cover" />
                 <div className="flex-1">
-                  <p className="text-white font-bold text-lg">{item.title}</p>
+                  <p className="text-galatic-text font-bold text-lg">{item.title}</p>
                   <p className="text-galatic-sky/70 text-sm">{item.category}</p>
                 </div>
                 <span className="text-galatic-cream font-bold text-lg">৳{item.price}</span>

@@ -142,7 +142,7 @@ export default function AdminAddGame() {
   };
 
   return (
-    <div className="flex min-h-screen bg-galatic-navy text-white">
+    <div className="flex min-h-screen bg-galatic-navy text-galatic-text">
       <AdminSidebar />
 
       <div className="ml-64 flex-1 p-8 flex justify-center items-start">
@@ -156,7 +156,7 @@ export default function AdminAddGame() {
             <div className="flex gap-4">
               <div className="flex-1">
                 <label className="block text-sm mb-1 text-galatic-sky">Game Title</label>
-                <input required type="text" value={title} onChange={(e) => setTitle(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" placeholder="e.g. Minecraft" />
+                <input required type="text" value={title} onChange={(e) => setTitle(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" placeholder="e.g. Minecraft" />
               </div>
               <div className="w-1/3">
                 <div className="flex justify-between items-center mb-1">
@@ -167,11 +167,11 @@ export default function AdminAddGame() {
                 </div>
                 {showNewCatInput ? (
                   <div className="flex gap-2">
-                    <input type="text" value={newCategory} onChange={(e) => setNewCategory(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-2 text-sm text-white focus:outline-none focus:border-galatic-sky" placeholder="Category Name" />
-                    <button type="button" onClick={handleAddCategory} className="bg-galatic-cream text-galatic-navy px-3 rounded-lg font-bold text-sm">Add</button>
+                    <input type="text" value={newCategory} onChange={(e) => setNewCategory(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-2 text-sm text-galatic-text focus:outline-none focus:border-galatic-sky" placeholder="Category Name" />
+                    <button type="button" onClick={handleAddCategory} className="bg-galatic-primary text-galatic-primary-contrast px-3 rounded-lg font-bold text-sm">Add</button>
                   </div>
                 ) : (
-                  <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky">
+                  <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky">
                     {categories.length === 0 && <option value="">-- No Categories. Click + New --</option>}
                     {categories.map((cat, index) => (
                       <option key={index} value={cat}>{cat}</option>
@@ -184,11 +184,11 @@ export default function AdminAddGame() {
             <div className="flex gap-4">
               <div className="flex-1">
                 <label className="block text-sm mb-1 text-galatic-sky">Current Price</label>
-                <input required type="text" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" placeholder="1299" />
+                <input required type="text" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" placeholder="1299" />
               </div>
               <div className="flex-1">
                 <label className="block text-sm mb-1 text-galatic-sky">Old Price (Optional)</label>
-                <input type="text" value={oldPrice} onChange={(e) => setOldPrice(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" placeholder="3699" />
+                <input type="text" value={oldPrice} onChange={(e) => setOldPrice(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" placeholder="3699" />
               </div>
               <div className="flex-1">
                 <label className="block text-sm mb-1 text-galatic-sky">Discount (Auto)</label>
@@ -199,7 +199,7 @@ export default function AdminAddGame() {
             <div className="flex gap-4">
               <div className="w-1/3">
                 <label className="block text-sm mb-1 text-galatic-sky">Stock Quantity</label>
-                <input required type="number" min="0" value={stock} onChange={(e) => setStock(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" placeholder="0" />
+                <input required type="number" min="0" value={stock} onChange={(e) => setStock(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" placeholder="0" />
               </div>
               
               {/* THUMBNAIL UPLOAD */}
@@ -246,7 +246,7 @@ export default function AdminAddGame() {
                   </div>
                   <div>
                     <label className="block text-sm mb-1 text-galatic-sky">Watch Trailer Link (YouTube URL)</label>
-                    <input type="url" value={trailerLink} onChange={(e) => setTrailerLink(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-white focus:outline-none focus:border-galatic-sky" placeholder="https://youtube.com/watch?v=..." />
+                    <input type="url" value={trailerLink} onChange={(e) => setTrailerLink(e.target.value)} className="w-full bg-galatic-navy border border-galatic-slate rounded-lg p-3 text-galatic-text focus:outline-none focus:border-galatic-sky" placeholder="https://youtube.com/watch?v=..." />
                   </div>
                 </div>
               )}
@@ -265,7 +265,7 @@ export default function AdminAddGame() {
               </label>
             </div>
 
-            <button disabled={loading || uploading} type="submit" className="w-full bg-galatic-cream text-galatic-navy font-bold py-4 rounded-xl hover:bg-white transition-all mt-6 shadow-[0_0_15px_rgba(255,235,194,0.3)]">
+            <button disabled={loading || uploading} type="submit" className="w-full bg-galatic-primary text-galatic-primary-contrast font-bold py-4 rounded-xl hover:bg-galatic-primary-hover transition-all mt-6 shadow-[0_0_15px_rgba(0,255,255,0.25)]">
               {loading ? "Saving to Database..." : "Publish Game to Store"}
             </button>
           </form>

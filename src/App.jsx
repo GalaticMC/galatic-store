@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
+import SteveGuide from './components/SteveGuide';
 import Login from './pages/Login';
 import Home from './pages/Home';
 import Store from './pages/Store';
@@ -28,7 +29,16 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <Toaster position="top-center" toastOptions={{ style: { background: '#021a2b', color: '#ffebc2', border: '1px solid #416f9f' } }} />
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          style: {
+            background: 'var(--surface)',
+            color: 'var(--text)',
+            border: '1px solid var(--border)',
+          },
+        }}
+      />
       <Routes>
         {isAdminSubdomain ? (
           <>
@@ -66,6 +76,7 @@ export default function App() {
           </>
         )}
       </Routes>
+      {!isAdminSubdomain && <SteveGuide />}
     </BrowserRouter>
   );
 }

@@ -10,6 +10,7 @@ import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase'; 
 import { ShoppingBag } from 'lucide-react';
 import toast from 'react-hot-toast';
+import ThemeToggle from '../components/ThemeToggle';
 
 export default function Login() {
   const [isLogin, setIsLogin] = useState(true);
@@ -82,12 +83,15 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-galatic-navy flex items-center justify-center p-4">
-      <div className="relative z-10 w-full max-w-md bg-galatic-navy/80 backdrop-blur-xl border border-galatic-slate/30 p-8 rounded-3xl shadow-2xl">
+      <div className="absolute top-6 right-6 z-20">
+        <ThemeToggle />
+      </div>
+      <div className="relative z-10 w-full max-w-md bg-galatic-sidebar/80 backdrop-blur-xl border border-galatic-border p-8 rounded-3xl shadow-2xl">
         <div className="flex flex-col items-center mb-8">
-          <div className="bg-galatic-cream p-3 rounded-2xl mb-4">
-            <ShoppingBag className="text-galatic-navy w-8 h-8" />
+          <div className="bg-galatic-primary p-3 rounded-2xl mb-4">
+            <ShoppingBag className="text-galatic-primary-contrast w-8 h-8" />
           </div>
-          <h2 className="text-3xl font-bold text-white mb-2">
+          <h2 className="text-3xl font-bold text-galatic-text mb-2">
             {isLogin ? 'Welcome Back' : 'Create Account'}
           </h2>
         </div>
@@ -95,14 +99,14 @@ export default function Login() {
         <form onSubmit={handleAuth} className="space-y-5">
           <div>
             <label className="block text-sm font-medium text-galatic-sky mb-1">Email Address</label>
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full bg-galatic-slate/20 border border-galatic-slate/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-galatic-sky" placeholder="you@example.com" />
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full bg-galatic-slate/20 border border-galatic-slate/50 rounded-xl px-4 py-3 text-galatic-text focus:outline-none focus:border-galatic-sky" placeholder="you@example.com" />
           </div>
           <div>
             <label className="block text-sm font-medium text-galatic-sky mb-1">Password</label>
-            <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="w-full bg-galatic-slate/20 border border-galatic-slate/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-galatic-sky" placeholder="••••••••" />
+            <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="w-full bg-galatic-slate/20 border border-galatic-slate/50 rounded-xl px-4 py-3 text-galatic-text focus:outline-none focus:border-galatic-sky" placeholder="••••••••" />
           </div>
           
-          <button type="submit" className="w-full bg-galatic-cream text-galatic-navy font-bold py-3 rounded-xl hover:bg-white transition-all transform hover:scale-[1.02]">
+          <button type="submit" className="w-full bg-galatic-primary text-galatic-primary-contrast font-bold py-3 rounded-xl hover:bg-galatic-primary-hover transition-all transform hover:scale-[1.02]">
             {isLogin ? 'LOG IN' : 'SIGN UP'}
           </button>
         </form>
@@ -126,7 +130,7 @@ export default function Login() {
         </div>
 
         <div className="mt-8 text-center">
-          <button onClick={() => setIsLogin(!isLogin)} className="text-galatic-sky hover:text-white text-sm transition-colors">
+          <button onClick={() => setIsLogin(!isLogin)} className="text-galatic-sky hover:text-galatic-text text-sm transition-colors">
             {isLogin ? "Don't have an account? Sign up" : "Already have an account? Log in"}
           </button>
         </div>

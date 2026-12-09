@@ -76,9 +76,9 @@ export default function Store() {
     const isOutOfStock = stockCount <= 0;
 
     return (
-      <div className="bg-galatic-slate/10 rounded-2xl overflow-hidden border border-galatic-slate/20 group hover:border-galatic-sky/50 transition-all duration-300 hover:-translate-y-1 relative flex flex-col">
+      <div className="card-3d bg-galatic-slate/10 rounded-2xl overflow-hidden border border-galatic-slate/20 group hover:border-galatic-sky/50 relative flex flex-col">
         <div className="relative aspect-[4/3] overflow-hidden">
-          <img src={game.image} alt={game.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <img src={game.image} alt={game.title} className="w-full h-full object-cover transition-transform duration-500" />
           {game.discount && (
             <span className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
               {game.discount}
@@ -92,7 +92,7 @@ export default function Store() {
         </div>
         <div className="p-4 flex-1 flex flex-col justify-between">
           <div>
-            <h3 className="text-white font-bold mb-2 truncate">{game.title}</h3>
+            <h3 className="text-galatic-text font-bold mb-2 truncate">{game.title}</h3>
             <div className="flex items-center gap-2 mb-3">
               <span className="text-galatic-cream font-bold text-lg">৳{game.price}</span>
               {game.oldPrice && (
@@ -111,7 +111,7 @@ export default function Store() {
               onClick={() => addToCart(game)}
               disabled={isOutOfStock}
               className={`w-full py-2 rounded-lg font-bold flex items-center justify-center gap-2 transition-all ${
-                isOutOfStock ? 'bg-gray-600/50 text-gray-400 cursor-not-allowed' : 'bg-galatic-cream text-galatic-navy hover:bg-white'
+                isOutOfStock ? 'bg-gray-600/50 text-gray-400 cursor-not-allowed' : 'bg-galatic-primary text-galatic-primary-contrast hover:bg-galatic-primary-hover'
               }`}
             >
               <ShoppingCart className="w-4 h-4" /> Buy Now
@@ -131,7 +131,7 @@ export default function Store() {
           <h1 className="text-3xl font-bold text-galatic-cream">{getPageTitle()}</h1>
           <div className="relative w-96">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-galatic-sky/50" />
-            <input type="text" placeholder="Search..." className="w-full bg-galatic-slate/20 border border-galatic-slate/30 rounded-full py-2.5 pl-12 pr-4 text-white focus:outline-none focus:border-galatic-sky transition-colors" />
+            <input type="text" placeholder="Search..." className="w-full bg-galatic-slate/20 border border-galatic-slate/30 rounded-full py-2.5 pl-12 pr-4 text-galatic-text focus:outline-none focus:border-galatic-sky transition-colors" />
           </div>
         </header>
 
